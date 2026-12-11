@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta itemprop="image" content="https://miaoda-edit-image.cdn.bcebos.com/a53wyhy05nup/IMG-eg09qrzfy6f4.png" />
+    <meta property="og:title" content="OK萌宠" />
+    <meta property="og:description" content="宠物养成式激励平台 - 将班级行为规范转化为娃们主动参与的养成游戏，激励娃们的内在驱动力" />
+    <meta property="og:image" content="https://miaoda-edit-image.cdn.bcebos.com/a53wyhy05nup/IMG-eg09qrzfy6f4.png" />
+    <meta property="og:url" content="https://banjiok.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OK萌宠" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OK萌宠" />
+    <meta name="twitter:description" content="宠物养成式激励平台 - 将班级行为规范转化为娃们主动参与的养成游戏，激励娃们的内在驱动力" />
+    <meta name="twitter:image" content="https://miaoda-edit-image.cdn.bcebos.com/a53wyhy05nup/IMG-eg09qrzfy6f4.png" />
+    <meta name="twitter:url" content="https://banjiok.com" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="https://miaoda-edit-image.cdn.bcebos.com/a53wyhy05nup/IMG-eg09qrzfy6f4.png" />
+    <!-- 预连接后端域，减少首屏 API/存储请求的 TCP+TLS 握手延迟 -->
+    <link rel="preconnect" href="https://backend.appmiaoda.com" />
+    <!-- ============================================================
+         旧版浏览器兼容层（Chrome 60+ / Edge 79+ / Firefox 60+ / Safari 12+）
+         顺序至关重要：polyfill 必须在所有业务脚本之前执行。
+         1. core-js：补齐 Promise/Symbol/Array 方法等 ES6+ 运行时 API
+         2. regenerator-runtime：支撑编译后的 async/await
+         全部直接从本地 /vendor/ 加载，避免第三方国外 CDN 慢速或阻断影响用户首屏体验。
+         ============================================================ -->
+    <script src="https://op-sourcecode.cdn.bcebos.com/source_code/projects/conv-a53wyhy05nuo_1796954427020/vendor/core-js.min.js"></script>
+    <script src="https://op-sourcecode.cdn.bcebos.com/source_code/projects/conv-a53wyhy05nuo_1796954427020/vendor/regenerator-runtime.js"></script>
+
+    <!-- ============================================================
+         全局错误捕获：JS 执行崩溃时显示友好提示页（而非白屏）
+         在任何应用代码之前注册，捕获同步错误与未处理的 Promise 拒绝。
+         ============================================================ -->
+    <script>
+      (function () {
+        'use strict';
+        var LOADED = false;
+        var shown = false;
+
+        function showPanel(id) {
+          if (shown) return;
+          shown = true;
+          var node = document.getElementById(id);
+          if (node) node.style.display = 'block';
+          var root = document.getElementById('root');
+          if (root && root.children.length === 0) root.style.display = 'none';
+          // 拦截后续渲染，防止在崩溃状态下持续报错刷屏
+          window.__app_crashed__ = true;
+        }
+
+        function showBrowserUpgradePrompt() { showPanel('browser-upgrade-prompt'); }
+
+        // ============ 备用资源域名（镜像站点，需托管与线上完全相同的构建产物）============
+        // 当主域名的关键 JS 加载失败（网络受限 / 资源服务器访问受限 / 校园网超时）时，
+        // 整页跳转到镜像站点，保证应用在受限网络下仍可打开。
+        //
+        // 【重要】本应用构建产物使用绝对路径（/assets/*.js、/vendor/*.js，base 由平台锁定为 "/"），
+        // 因此镜像必须把构建产物放在「域名根目录」才能正常加载。
+        //
+        // ✅ 推荐用「对象存储静态网站」做镜像：把构建产物（dist 里的 index.html + assets/ + vendor/）
+        //    上传到 bucket 根目录，并开启「静态网站托管 / 默认首页 index.html」。
+        //    bucket 的访问域名本身就是根域（如 https://xxx.cos.ap-shanghai.myqcloud.com），
+        //    与绝对路径天然匹配，无需自定义域名，且国产对象存储 CDN 在校园网通常可达。
+        //    （Gitee Pages 默认是子路径 /仓库名/，绝对路径会解析错误，需绑自定义域名才可用。）
+        //
+        // 启用方式：把下面的空字符串改为镜像的根域地址（不含末尾斜杠），例如：
+        //   var FALLBACK_BASE = 'https://你的bucket.cos.ap-shanghai.myqcloud.com';
+        // 留空（''）表示关闭自动降级，仅显示网络异常提示页（当前安全默认值）。
+        var FALLBACK_BASE = '';
+        var FB_COOKIE = '__okpet_fb__';
+        // 是否已启用备用镜像：供页面底部看门狗判断用多快的超时触发降级
+        window.__fallback_enabled__ = !!FALLBACK_BASE;
+
+        function fbSetCookie(mins) {
+          var d = new Date(); d.setTime(d.getTime() + mins * 60 * 1000);
+          document.cookie = FB_COOKIE + '=1; expires=' + d.toUTCString() + '; path=/';
+        }
+        function fbGetCookie() {
+          var m = document.cookie.match(new RegExp('(?:^|; )' + FB_COOKIE + '=([^;]*)'));
+          return m ? m[1] : null;
+        }
+
+        // 尝试跳转到备用域名；返回 true 表示已跳转（无需再显示错误页）
+        function tryFallbackRedirect() {
+          try {
+            if (!FALLBACK_BASE) return false; // 未配置镜像地址 → 关闭自动降级
+            // 已在备用域名上，或 10 分钟内已跳转过一次 → 不再跳转，避免死循环
+            if (location.hostname === 'lee66669.gitee.io') return false;
+            if (fbGetCookie()) return false;
+            fbSetCookie(10);
+            window.__resource_fallback__ = true;
+            location.replace(FALLBACK_BASE + '/');
+            return true;
+          } catch (e) { return false; }
+        }
+
+        // 关键应用脚本（入口模块 / polyfill）加载失败：优先切备用域名，失败再显示网络异常页
+        function showNetworkErrorPage() {
+          window.__resource_failed__ = true;
+          if (tryFallbackRedirect()) return;
+          showPanel('network-error-prompt');
+        }
+
+        window.showBrowserUpgradePrompt = showBrowserUpgradePrompt;
+        window.showNetworkErrorPage = showNetworkErrorPage;
+        window.__tryResourceFallback__ = tryFallbackRedirect;
+
+        window.addEventListener('error', function (event) {
+          var target = event && event.target;
+          if (target && target !== window) {
+            // 应用尚未挂载时，关键脚本（入口模块 /assets/*.js、polyfill /vendor/、开发入口 main.tsx）
+            // 加载失败 → 立即显示网络异常页，避免长时间白屏
+            if (target.tagName === 'SCRIPT' && !LOADED) {
+              var src = target.src || '';
+              if (/\/assets\/.+\.js$|\/src\/main\.tsx|\/vendor\//.test(src)) {
+                showNetworkErrorPage();
+              }
+            }
+            // 其余资源（图片/CSS/字体等）加载失败不视为致命，交由各自兜底处理
+            return;
+          }
+          // JS 执行崩溃
+          if (!LOADED) showBrowserUpgradePrompt();
+        }, true);
+
+        window.addEventListener('unhandledrejection', function () {
+          // 应用已渲染完成后的异步错误交由 React/Toast 处理
+          if (!LOADED) showBrowserUpgradePrompt();
+        });
+
+        // 应用挂载成功后解除拦截
+        window.__app_loaded__ = function () { LOADED = true; };
+      })();
+    </script>
+
+    <!-- ============================================================
+         静态升级提示页：无 JS / JS 崩溃 / 资源加载失败时的兜底显示。
+         纯 HTML+CSS（ES5 语法 + 逗号 hsl 色 + 无 CSS 变量依赖），
+         任何内核都能正确渲染。
+         ============================================================ -->
+    <style>
+      #browser-upgrade-prompt,
+      #network-error-prompt {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #f8fafc;
+        z-index: 2147483647;
+        font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+      }
+      #browser-upgrade-prompt .panel,
+      #network-error-prompt .panel {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        -webkit-transform: translate(-50%, -50%);
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 40px 32px;
+        max-width: 420px;
+        width: 88%;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12);
+        box-sizing: border-box;
+      }
+      #browser-upgrade-prompt .icon,
+      #network-error-prompt .icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        background-color: #fff7ed;
+        line-height: 64px;
+        font-size: 32px;
+      }
+      #browser-upgrade-prompt h1,
+      #network-error-prompt h1 {
+        font-size: 18px;
+        color: #1e293b;
+        margin: 0 0 12px;
+        font-weight: 600;
+      }
+      #browser-upgrade-prompt p,
+      #network-error-prompt p {
+        font-size: 14px;
+        color: #64748b;
+        line-height: 1.7;
+        margin: 0 0 20px;
+      }
+      #browser-upgrade-prompt .tips,
+      #network-error-prompt .tips {
+        font-size: 12px;
+        color: #94a3b8;
+        text-align: left;
+        background: #f1f5f9;
+        border-radius: 8px;
+        padding: 12px 14px;
+        line-height: 1.8;
+      }
+      .fallback-btn {
+        display: inline-block;
+        margin-top: 4px;
+        padding: 10px 28px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #ffffff;
+        background-color: #2563eb;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .fallback-btn:hover { background-color: #1d4ed8; }
+    </style>
+    <!-- PWA manifest & iOS 桌面快捷方式 -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <!-- 尽早捕获 beforeinstallprompt，避免 React 异步加载前浏览器已发射事件被遗漏 -->
+    <script>
+      (function() {
+        window.__pwa_deferred_prompt__ = null;
+        window.addEventListener('beforeinstallprompt', function(e) {
+          e.preventDefault();
+          window.__pwa_deferred_prompt__ = e;
+          if (typeof window.__on_pwa_prompt__ === 'function') {
+            window.__on_pwa_prompt__(e);
+          }
+        });
+      })();
+    </script>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="班级OK萌宠" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="班级OK萌宠" />
+    <!-- viewport-fit=cover 改善旧款 iPad Safari 全面屏适配；minimum-scale=1 防止双击缩放导致布局混乱 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover" />
+    <title>OK萌宠</title>
+    <meta name="description" content="班级OK萌宠是一款面向教师的趣味班级管理工具，通过萌宠养成、积分奖励、行为记录等功能激励学生成长，让课堂管理更高效有趣。" />
+    <meta name="keywords" content="班级管理, 萌宠养成, 学生激励, 积分系统, 课堂管理" />
+    <meta name="sogou_site_verification" content="PAmwSKin3p" />
+    <!-- 强制HTTPS跳转 -->
+    <script>
+      if (
+        window.location.protocol === 'http:' &&
+        window.location.hostname !== 'localhost' &&
+        window.location.hostname !== '127.0.0.1' &&
+        !window.location.hostname.startsWith('192.168.') &&
+        !window.location.hostname.startsWith('10.') &&
+        !window.location.hostname.endsWith('.local')
+      ) {
+        window.location.href = window.location.href.replace('http://', 'https://');
+      }
+    </script>
+    <script type="module" crossorigin src="https://op-sourcecode.cdn.bcebos.com/source_code/projects/conv-a53wyhy05nuo_1796954427020/assets/index-B2HOsqFu.js"></script>
+    <link rel="stylesheet" crossorigin href="https://op-sourcecode.cdn.bcebos.com/source_code/projects/conv-a53wyhy05nuo_1796954427020/assets/index-CrkwlhBL.css">
+    <script>
+              (function () {
+                const redirect = new URLSearchParams(location.search).get('redirect');
+                if (redirect && redirect !== location.pathname) {
+                  history.replaceState(null, '', redirect);
+                }
+              })();
+            </script>
+    <link rel="stylesheet" id="fonts-code" crossorigin="anonymous" href="https://miaoda-font.cdn.bcebos.com/static/font_v1/fonts-code.css">
+  </head>
+  <body>
+    <!-- 静态升级提示页（默认隐藏，JS 崩溃/无法执行时由全局错误捕获或手动显示） -->
+    <div id="browser-upgrade-prompt">
+      <div class="panel">
+        <div class="icon">🐾</div>
+        <h1>当前浏览器版本较低</h1>
+        <p>班级OK萌宠使用了较新的网页技术，当前浏览器可能无法正常展示。建议升级浏览器后重试：</p>
+        <div class="tips">
+          · 推荐使用最新版 <b>Chrome（谷歌浏览器）</b> 或 <b>Edge 浏览器</b><br />
+          · Windows 7 可安装 Chrome 最高 109 版本<br />
+          · 希沃一体机内置浏览器如版本过低，建议安装独立 Chrome/Edge<br />
+          · 若页面持续异常，请尝试按 Ctrl+F5 强制刷新
+        </div>
+      </div>
+    </div>
+    <!-- 静态网络异常提示页（默认隐藏，关键应用脚本加载失败时显示，含重新加载按钮） -->
+    <div id="network-error-prompt">
+      <div class="panel">
+        <div class="icon">📡</div>
+        <h1>页面资源加载失败</h1>
+        <p>网络连接异常，部分页面资源暂时无法获取，导致页面无法正常显示。这通常由当前网络环境对资源服务器访问受限引起，并非账号或数据问题。</p>
+        <div class="tips">
+          · 请点击下方按钮<b>重新加载</b>页面<br />
+          · 若仍无法打开，请稍后再试，或切换网络（如切换 WiFi / 手机热点）后重试<br />
+          · 企业网络 / 代理环境可尝试关闭代理，或联系网络管理员放行资源域名
+        </div>
+        <button type="button" class="fallback-btn" onclick="window.location.reload()">重新加载</button>
+      </div>
+    </div>
+    <div id="root"></div>
+    <!-- Chrome 60 不支持 <script type="module">（ESM 入口），应用脚本将被静默忽略导致白屏。
+         nomodule 属性 Chrome 61+/Firefox 60+/Safari 11+ 识别并跳过；
+         Chrome 60 及更旧内核会执行此脚本 → 显示升级提示页（对应平台 ESM 入口限制）。 -->
+    <script nomodule>
+      window.setTimeout(function () {
+        if (typeof window.__app_loaded__ !== 'function') {
+          var node = document.getElementById('browser-upgrade-prompt');
+          if (node) node.style.display = 'block';
+        }
+      }, 300);
+    </script>
+    <script>
+      // 兜底：应用加载成功后解除拦截；若长时间未挂载，则按失败原因显示对应提示页
+      // 已配置备用镜像时更快触发（6s），避免用户在资源超时（校园网常达 20s+）前长时间白屏；
+      // 未配置镜像时保持 12s，避免误伤慢速但可用的连接。
+      var __fbDelay__ = window.__fallback_enabled__ ? 6000 : 12000;
+      setTimeout(function () {
+        if (window.__resource_fallback__) return; // 已触发备用域名跳转，无需再处理
+        if (!window.__app_loaded__ && document.getElementById('root').children.length === 0) {
+          // 现代浏览器（支持 ESM）长时间未挂载多为资源加载受阻 → 走网络异常/备用域名流程；
+          // 旧浏览器（不支持 ESM）→ 提示升级浏览器
+          var supportsModule = !!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('module'));
+          if (window.__resource_failed__ || supportsModule) {
+            window.showNetworkErrorPage();
+          } else {
+            window.showBrowserUpgradePrompt();
+          }
+        }
+      }, __fbDelay__);
+    </script>
+    <script id="md-click">
+              window.mdClick = e => {
+                const target = e.target;
+                const {href, target: linkTarget} = target.dataset;
+                const appType = 'web';
+                const isBlank = linkTarget === '_blank';
+
+                if (!href) return;
+
+                e.stopPropagation();
+                e.preventDefault();
+
+                // 外部链接或新窗口打开
+                if (isBlank || href.startsWith('http')) {
+                  let finalHref = href;
+                  if (appType === 'miniapp' && !href.startsWith('http')) {
+                    finalHref = window.location.href.split('#')[0] + '#/' + href;
+                  }
+                  window.open(finalHref, linkTarget || '_self');
+                  return;
+                }
+
+                // 内部路由跳转
+                const finalHref = href.startsWith('/') ? href : '/' + href;
+                if (appType === 'miniapp') {
+                  window.location.hash = finalHref;
+                  window.dispatchEvent(new HashChangeEvent('hashchange'));
+                } else {
+                  window.history.pushState({}, '', finalHref);
+                  window.dispatchEvent(new Event('popstate'));
+                }
+              };
+              document.addEventListener('click', window.mdClick, true);
+            </script>
+    <script id="iframe-onerror-catcher">
+              const observer = new PerformanceObserver((list) => {
+                list.getEntries().forEach((entry) => {
+                  if (entry.initiatorType === 'script' && entry.responseStatus >= 400) {
+                    window.parent.postMessage({
+                      type: "RESOURCE_LOAD_ERROR",
+                      name: entry.name,
+                      status: entry.responseStatus
+                    }, "*");
+                    console.warn('[iframe-error] Resource failed:', entry.name, entry.responseStatus);
+                  }
+                });
+              });
+              observer.observe({ type: 'resource', buffered: true });
+            </script>
+  <script>
+  (function () {
+    const script = document.createElement('script');
+    script.src = 'https://resource-static.cdn.bcebos.com/runtime-inject/domain-static/online/1.0.93.1/static/miaoda-external.js?tm=' + new Date().getTime();
+    script.async = true;
+    script.onload = function () {
+      window.miaoda.init({
+        appId: 'app-a53wyhy05nup',
+        type: 'WEB',
+        share: {
+            title: "OK萌宠",
+            desc: "宠物养成式激励平台 - 将班级行为规范转化为娃们主动参与的养成游戏，激励娃们的内在驱动力",
+            image: "https://miaoda-edit-image.cdn.bcebos.com/a53wyhy05nup/IMG-aaosabywvncw.png"
+        }
+      });
+    };
+    document.head.appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
+
