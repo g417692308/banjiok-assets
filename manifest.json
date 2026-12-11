@@ -1,13 +1,13 @@
 {
-  "version": "ee4d5c9b93d9b145",
-  "generatedAt": "2026-12-11T02:47:11Z",
+  "version": "d84e990a0c98ad67",
+  "generatedAt": "2026-12-11T06:33:29Z",
   "homeUrl": "https://banjiok.com/",
   "resources": [
     {
       "url": "https://banjiok.com/",
       "localName": "index.html",
-      "sha256": "ee4d5c9b93d9b145d85623bd74b053cb08b163da9f5c378b5e4bd8620fa6af35",
-      "size": 19735
+      "sha256": "d84e990a0c98ad67b12f49b9641a13e0209b59ca589a1bc0df0e4086283402fd",
+      "size": 19731
     },
     {
       "url": "https://op-sourcecode.cdn.bcebos.com/source_code/projects/conv-a53wyhy05nuo_1796954427020/vendor/core-js.min.js",
