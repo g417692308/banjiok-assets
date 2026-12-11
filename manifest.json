@@ -1,0 +1,61 @@
+{
+  "version": "ee4d5c9b93d9b145",
+  "generatedAt": "2026-12-11T02:47:11Z",
+  "homeUrl": "https://banjiok.com/",
+  "resources": [
+    {
+      "url": "https://banjiok.com/",
+      "localName": "index.html",
+      "sha256": "ee4d5c9b93d9b145d85623bd74b053cb08b163da9f5c378b5e4bd8620fa6af35",
+      "size": 19735
+    },
+    {
+      "url": "https://op-sourcecode.cdn.bcebos.com/source_code/projects/conv-a53wyhy05nuo_1796954427020/vendor/core-js.min.js",
+      "localName": "_cdn/op-sourcecode/vendor/core-js.min.js",
+      "sha256": "19ef6c6270dd909cb78ea5f8eb67a9ae716b0415b0600fd3686332db14bfc8ab",
+      "size": 273494
+    },
+    {
+      "url": "https://op-sourcecode.cdn.bcebos.com/source_code/projects/conv-a53wyhy05nuo_1796954427020/vendor/regenerator-runtime.js",
+      "localName": "_cdn/op-sourcecode/vendor/regenerator-runtime.js",
+      "sha256": "7beda998b3fd277f3548e12b277bafc3037d243421f007032d38dffee412224c",
+      "size": 25307
+    },
+    {
+      "url": "https://op-sourcecode.cdn.bcebos.com/source_code/projects/conv-a53wyhy05nuo_1796954427020/assets/index-B2HOsqFu.js",
+      "localName": "_cdn/op-sourcecode/assets/index-B2HOsqFu.js",
+      "sha256": "b6e93ab6676721cf70779b769dbd8e46156cb418c687d6345a98ae80cce03e39",
+      "size": 4540159
+    },
+    {
+      "url": "https://miaoda-edit-image.cdn.bcebos.com/a53wyhy05nup/IMG-eg09qrzfy6f4.png",
+      "localName": "_cdn/miaoda-edit-image/IMG-eg09qrzfy6f4.png",
+      "sha256": "6e81ce41420727db3d61c35ed7c52d5c51b05562d3d79e4cedb994cf3f970d8b",
+      "size": 216179
+    },
+    {
+      "url": "https://banjiok.com/manifest.json",
+      "localName": "_site/manifest.json",
+      "sha256": "e22cf1b10bba589a33d37e31003d1681adf939ab597a01b80a10aaeeff9e4d47",
+      "size": 541
+    },
+    {
+      "url": "https://banjiok.com/favicon.png",
+      "localName": "_site/favicon.png",
+      "sha256": "2b2e047df5eaec344c5a34ec103ac0a32ac6a359ea17089beb1d8550a314f423",
+      "size": 5560
+    },
+    {
+      "url": "https://op-sourcecode.cdn.bcebos.com/source_code/projects/conv-a53wyhy05nuo_1796954427020/assets/index-CrkwlhBL.css",
+      "localName": "_cdn/op-sourcecode/assets/index-CrkwlhBL.css",
+      "sha256": "ad5cac4a68593a26498ec95672190074600e2cbe73de1f72557788ec39dc23b1",
+      "size": 199496
+    },
+    {
+      "url": "https://miaoda-font.cdn.bcebos.com/static/font_v1/fonts-code.css",
+      "localName": "_cdn/miaoda-font/fonts-code.css",
+      "sha256": "43edd8d087fae24f7199ba6a544c26bd8c71fa69a43aefa95036889f37e705a9",
+      "size": 123671
+    }
+  ]
+}
